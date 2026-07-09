@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圖片排序小活動</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- SortableJS -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <!-- html-to-image (比 html2canvas 更穩定，支援度更好) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="app-container">
+        <header class="glass-panel text-center fade-in">
+            <h1 class="title">✨ 圖片排序小活動 ✨</h1>
+            <p class="subtitle">拖曳下方圖片進行排序，完成後輸入您的姓名並下載結果</p>
+        </header>
+
+        <main class="main-content fade-in-up">
+            <div class="controls glass-panel">
+                <div class="input-group">
+                    <label for="participant-name">參與者姓名</label>
+                    <input type="text" id="participant-name" placeholder="請輸入您的姓名..." autocomplete="off">
+                </div>
+                <!-- 改為使用列印功能，這是最簡單且絕對不會有錯誤的下載方式 -->
+                <button id="download-btn" class="primary-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    儲存為 PDF (最簡單)
+                </button>
+            </div>
+
+            <div class="split-layout">
+                <!-- 圖片待選區 -->
+                <div class="pool-container glass-panel">
+                    <h2 class="section-title">📥 第一步：圖片待選區</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem;">請將下方圖片拖曳至右方排序區</p>
+                    <div id="image-pool" class="sortable-grid min-h-zone">
+                    <div class="grid-item" data-id="1">
+                        <div class="item-inner">
+                            <span class="badge" style="display: none;"></span>
+                            <img src="未命名設計 (4).png" alt="圖片 1">
+                        </div>
+                    </div>
+                    <div class="grid-item" data-id="2">
+                        <div class="item-inner">
+                            <span class="badge" style="display: none;"></span>
+                            <img src="未命名設計 (5).png" alt="圖片 2">
+                        </div>
+                    </div>
+                    <div class="grid-item" data-id="3">
+                        <div class="item-inner">
+                            <span class="badge" style="display: none;"></span>
+                            <img src="未命名設計 (6).png" alt="圖片 3">
+                        </div>
+                    </div>
+                    <div class="grid-item" data-id="4">
+                        <div class="item-inner">
+                            <span class="badge" style="display: none;"></span>
+                            <img src="澄清職業刻板印象 (1).png" alt="圖片 4">
+                        </div>
+                    </div>
+                    <div class="grid-item" data-id="5">
+                        <div class="item-inner">
+                            <span class="badge" style="display: none;"></span>
+                            <img src="澄清職業刻板印象 (2).png" alt="圖片 5">
+                        </div>
+                    </div>
+                    <div class="grid-item" data-id="6">
+                        <div class="item-inner">
+                            <span class="badge" style="display: none;"></span>
+                            <img src="澄清職業刻板印象.png" alt="圖片 6">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 擷取區域 (將被列印/轉換成圖片) -->
+            <div id="capture-area" class="capture-area glass-panel">
+                <div class="result-header">
+                    <div class="brand">活動排序紀錄</div>
+                    <div class="participant-display">
+                        <span class="label">參與者</span>
+                        <span id="display-name" class="name-value">未命名</span>
+                    </div>
+                </div>
+                
+                <h2 class="section-title text-center" style="margin-bottom: 1.5rem; color: var(--primary-color);">🏆 第二步：排序結果區</h2>
+                <div id="sortable-grid" class="sortable-grid min-h-zone">
+                    <!-- 這裡一開始是空的，等待圖片拖曳進來 -->
+                </div>
+                
+                <div class="watermark">完成於 <span id="current-date"></span></div>
+            </div>
+            </div> <!-- 結束 split-layout -->
+        </main>
+    </div>
+
+    <!-- 載入動畫遮罩 -->
+    <div id="loading-overlay" class="overlay hidden">
+        <div class="spinner"></div>
+        <p>正在生成圖片，請稍候...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
